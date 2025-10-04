@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Link2QR — QR only</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/icon.svg" alt="Link2QR" class="logo" />
+      <h1>Link2QR — QR only</h1>
+    </div>
+    <nav class="nav">
+      <div class="nav-actions">
+        <a href="index.html" class="btn"><i class="fa fa-arrow-left"></i> Back</a>
+        <a href="help.html" class="btn"><i class="fa fa-life-ring"></i> Help</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <form id="qr-form">
+        <label for="qr-input">Text / URL</label>
+        <textarea id="qr-input" placeholder="https://example.com or any text" rows="3"></textarea>
+
+        <div class="options">
+          <label>
+            QR size
+            <select id="qr-size">
+              <option value="150">150x150</option>
+              <option value="300" selected>300x300</option>
+              <option value="600">600x600</option>
+            </select>
+          </label>
+
+          <label>
+            Error correction
+            <select id="qr-ecc">
+              <option value="L">L (Low)</option>
+              <option value="M" selected>M</option>
+              <option value="Q">Q</option>
+              <option value="H">H (High)</option>
+            </select>
+          </label>
+
+          <label>
+            Format
+            <select id="qr-format">
+              <option value="png" selected>PNG</option>
+              <option value="svg">SVG</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="generate-qr" class="btn primary">Generate QR</button>
+          <button type="button" id="download-qr" class="btn">Download</button>
+        </div>
+      </form>
+
+      <div class="inline-output" aria-live="polite">
+        <div id="qr-preview" class="placeholder">No QR generated yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">Link2QR</div>
+      <div class="footer-status" id="footer-status">Ready</div>
+      <div class="footer-copy">© <span id="year">2025</span> Link2QR</div>
+    </div>
+  </footer>
+
+  <script type="module" src="src/js/qrOnly.js"></script>
+</body>
+</html>

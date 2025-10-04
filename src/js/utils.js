@@ -1,7 +1,7 @@
 export function validateUrl(value){
   if(!value) return false;
   try{
-    // allow missing scheme by adding https if needed
+    //adding https if needed
     const maybe = value.trim();
     const withScheme = /^(https?:)?\/\//i.test(maybe) ? maybe : `https://${maybe}`;
     new URL(withScheme);
@@ -17,7 +17,7 @@ export async function copyToClipboard(text){
     await navigator.clipboard.writeText(text);
     return true;
   }
-  // fallback
+
   const ta = document.createElement('textarea');
   ta.value = text; document.body.appendChild(ta); ta.select();
   try{document.execCommand('copy'); document.body.removeChild(ta); return true}catch(e){document.body.removeChild(ta);return false}

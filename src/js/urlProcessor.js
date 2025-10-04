@@ -1,4 +1,4 @@
-// URL Processing Module - validate and shorten using TinyURL simple API
+// validation and shorten using TinyURL simple API
 import { validateUrl } from './utils.js';
 
 export async function shortenUrl(longUrl){

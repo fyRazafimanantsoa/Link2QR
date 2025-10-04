@@ -6,8 +6,10 @@
   <title>Link2QR — Shorten links & generate QR codes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pbT0Rj..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body>
   <header class="site-header">
@@ -16,7 +18,12 @@
       <h1>Link2QR</h1>
     </div>
     <nav class="nav">
-      <button id="clear-history" title="Clear history">Clear history</button>
+      <div class="nav-actions">
+        <a href="qr.html" class="btn" title="QR only"><i class="fa fa-qrcode"></i> QR only</a>
+        <a href="help.html" class="btn" title="Help"><i class="fa fa-life-ring"></i> Help</a>
+        <button id="theme-toggle" class="btn" title="Toggle theme"><i class="fa fa-moon"></i></button>
+        <button id="clear-history" class="btn" title="Clear history"><i class="fa fa-trash"></i></button>
+      </div>
     </nav>
   </header>
 
@@ -56,39 +63,52 @@
         </div>
 
         <div class="actions">
-          <button type="submit" id="generate">Shorten + Generate QR</button>
-          <button type="button" id="bulk-toggle">Bulk</button>
+          <button type="submit" id="generate" class="btn primary">Shorten + Generate QR</button>
+          <button type="button" id="bulk-toggle" class="btn">Bulk</button>
         </div>
       </form>
 
       <div id="bulk-area" class="hidden">
         <label for="bulk-input">Enter multiple URLs (one per line)</label>
         <textarea id="bulk-input" rows="6" placeholder="https://...\nhttps://..."></textarea>
-        <button id="process-bulk">Process Bulk</button>
+        <button id="process-bulk" class="btn">Process Bulk</button>
       </div>
-    </section>
 
-    <section class="results">
-      <div class="result-panel">
-        <h2>Result</h2>
+      <!-- Inline result area placed directly below the input as requested -->
+      <div class="inline-output" aria-live="polite">
         <div id="result-content" class="placeholder">No link processed yet.</div>
         <div class="result-actions" id="result-actions" hidden>
-          <button id="copy-short">Copy Short URL</button>
-          <button id="open-short">Open</button>
-          <button id="download-qr">Download QR</button>
+          <button id="copy-short" class="btn">Copy Short URL</button>
+          <button id="open-short" class="btn">Open</button>
+          <button id="download-qr" class="btn">Download QR</button>
+        </div>
+
+        <!-- History placed within the input column, scroll constrained to avoid overflow -->
+        <div class="history-container">
+          <h4>History</h4>
+          <ul id="history-list" class="history-list"></ul>
         </div>
       </div>
-
-      <aside class="history-panel">
-        <h3>History</h3>
-        <ul id="history-list" class="history-list"></ul>
-      </aside>
     </section>
   </main>
 
   <footer class="site-footer">
-    <small>Link2QR — Generate QR codes from links. Uses TinyURL and api.qrserver.com</small>
+    <div class="footer-inner">
+      <div class="footer-brand">Link2QR</div>
+      <div class="footer-status" id="footer-status">Ready</div>
+      <div class="footer-copy">© <span id="year">2025</span> Link2QR</div>
+    </div>
   </footer>
+
+  <!-- Fullscreen overlay loader -->
+  <div id="overlay-loader" class="overlay hidden" aria-hidden="true">
+    <div class="overlay-inner">
+      <div class="overlay-spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-text">Generating your shiny link...</div>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="src/js/app.js"></script>
   <script type="module" src="src/js/expose.js"></script>

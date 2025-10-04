@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Link2QR — Help & Feedback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/icon.svg" alt="Link2QR" class="logo" />
+      <h1>Help & Feedback</h1>
+    </div>
+    <nav class="nav">
+      <div class="nav-actions">
+        <a href="index.html" class="btn"><i class="fa fa-arrow-left"></i> Back</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <form id="help-form">
+        <label for="help-email">Your email (optional)</label>
+        <input id="help-email" type="email" placeholder="you@example.com" />
+
+        <label for="help-subject">Subject</label>
+        <input id="help-subject" type="text" placeholder="Short description" />
+
+        <label for="help-body">Message</label>
+        <textarea id="help-body" rows="6" placeholder="Describe the issue or feedback"></textarea>
+
+        <div class="actions">
+          <button id="send-help" class="btn primary" type="button">Send Feedback</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">Link2QR</div>
+      <div class="footer-status" id="footer-status">Ready</div>
+      <div class="footer-copy">© <span id="year">2025</span> Link2QR</div>
+    </div>
+  </footer>
+
+  <script type="module" src="src/js/help.js"></script>
+</body>
+</html>
