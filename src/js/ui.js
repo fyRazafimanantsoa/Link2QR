@@ -103,7 +103,7 @@ export function initUI() {
   });
 
 
-  // THEME: simple toggle, persist in localStorage
+
   const themeToggle = document.getElementById('theme-toggle');
   const root = document.documentElement;
   function applyTheme(theme){
@@ -116,15 +116,15 @@ export function initUI() {
     }
     try{ localStorage.setItem('link2qr-theme', theme); }catch(e){}
   }
-  // initialize theme
+
   const saved = (function(){ try{return localStorage.getItem('link2qr-theme')}catch(e){return null} })();
   applyTheme(saved === 'dark' ? 'dark' : 'light');
   if (themeToggle) themeToggle.addEventListener('click', function(){ applyTheme(root.classList.contains('dark') ? 'light' : 'dark'); });
 
-  // footer year
+
   try{ const yEl = document.getElementById('year'); if(yEl) yEl.textContent = new Date().getFullYear(); }catch(e){}
 
-  // overlay control helpers
+
   const overlay = document.getElementById('overlay-loader');
   const footerStatus = document.getElementById('footer-status');
   function showOverlay(msg){
@@ -233,7 +233,7 @@ export function initUI() {
     }
 
     try {
-  // show loading overlay and animation
+
   setLoading(true);
   showOverlay('Generating link & QR...');
   if (resultContent) resultContent.innerHTML = '<div class="placeholder">' + loaderHtml + ' Processing...</div>';
@@ -257,7 +257,7 @@ export function initUI() {
 
   if (clearBtn) clearBtn.addEventListener('click', function () { clearHistory(); renderHistory(); if (resultContent) resultContent.textContent = 'History cleared'; if (resultActions) resultActions.hidden = true; });
 
-  // bulk handler - process one by one
+
   async function handleBulk(list) {
     if (!list || !list.length) return;
   setLoading(true);

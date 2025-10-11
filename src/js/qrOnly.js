@@ -28,6 +28,7 @@ window.addEventListener('DOMContentLoaded', ()=>{
     preview.innerHTML = '<div class="result-block"><img src="'+url+'" alt="QR preview" /><div class="meta">Preview</div></div>';
   }
 
+
   form.addEventListener('submit', (ev)=>{
     ev.preventDefault();
     const txt = (input.value || '').trim();
