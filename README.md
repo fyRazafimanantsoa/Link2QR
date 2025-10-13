@@ -21,6 +21,7 @@ Notes and limitations
 - The history, of all your link shortened, is stored locally in the browser's localStorage.
 
 Development
+
 This is a web app no build step required. You can host the folder on any static host or open locally.
 
 Future enhancements
