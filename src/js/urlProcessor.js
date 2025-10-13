@@ -9,6 +9,7 @@ export async function shortenUrl(longUrl){
   if(!res.ok) throw new Error('TinyURL service error');
   const short = await res.text();
   return { original: valid, short };
+  
 }
 
 export function parseBulk(text){

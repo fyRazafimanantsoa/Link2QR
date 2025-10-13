@@ -14,7 +14,7 @@ window.addEventListener('DOMContentLoaded', ()=>{
   function setFooter(msg){ if(footerStatus) footerStatus.textContent = msg; }
 
  
-  const FEEDBACK_ENDPOINT = '';// e.g. 'https://your-server.example.com/feedback'
+  const FEEDBACK_ENDPOINT = '';
 
   sendBtn.addEventListener('click', async ()=>{
     const from = (email.value || '').trim();

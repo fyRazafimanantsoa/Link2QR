@@ -1,10 +1,9 @@
-// Expose key functions for testing and remote reviewers
 import * as Utils from './utils.js';
 import * as UrlProc from './urlProcessor.js';
 import * as QR from './qrModule.js';
 import * as Storage from './storage.js';
 
-// Compose a friendly API surface
+
 const API = {
   // Utils
   validateUrl: Utils.validateUrl,
